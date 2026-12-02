@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ma carte de visite</title>
-<meta name="description" content="Créez votre carte de visite numérique : infos, photo, réseaux sociaux et QR code, à ajouter dans Apple Wallet.">
+<meta name="description" content="Créez votre carte de visite numérique : infos, photo, réseaux sociaux et QR code à faire scanner.">
 <meta name="theme-color" content="#0b3d91">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -93,7 +93,7 @@ input[type=color]{padding:3px;height:46px}
 .add{background:none;border:0;color:var(--c-ink);font:inherit;font-size:15px;font-weight:600;padding:10px 0 0;cursor:pointer}
 .note{font-size:13px;color:var(--mut);margin:8px 0 0}
 
-/* Feuilles (guide Wallet, plein écran) */
+/* Plein écran */
 .sheet{position:fixed;inset:0;z-index:20;background:rgba(5,10,25,.55);display:flex;align-items:flex-end;justify-content:center}
 .sheet .in{background:var(--panel);color:var(--fg);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;
   padding:20px max(18px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
@@ -106,6 +106,7 @@ input[type=color]{padding:3px;height:46px}
 .full-qr .q svg{width:100%;height:100%;display:block}
 .full-qr p{margin:0;text-align:center}
 .full-qr b{font-size:20px}
+.credit{text-align:center;font-size:12px;color:var(--mut);margin:8px 0 0;padding:0 16px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 </head>
@@ -122,9 +123,6 @@ input[type=color]{padding:3px;height:46px}
     <article class="card" id="card"></article>
 
     <div class="actions">
-      <button type="button" class="btn black" id="walletBtn">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="#fff"/><rect x="3" y="5" width="18" height="4" rx="2" fill="#3b82f6"/><rect x="3" y="8" width="18" height="4" fill="#22c55e"/><rect x="3" y="11" width="18" height="4" fill="#f59e0b"/><rect x="3" y="14" width="18" height="5" rx="2" fill="#ef4444"/></svg>
-        Mettre dans Apple Wallet</button>
       <button type="button" class="btn primary" id="saveQr">Enregistrer le QR code dans Photos</button>
       <button type="button" class="btn" id="shareVcf">Envoyer ma fiche contact (.vcf)</button>
     </div>
@@ -196,6 +194,17 @@ input[type=color]{padding:3px;height:46px}
         </div>
       </section>
 
+      <section class="panel">
+        <h3>Sauvegarde</h3>
+        <p class="note" style="margin:0 0 12px">Pour changer de téléphone : exportez la sauvegarde (vers Fichiers, iCloud, e-mail ou WhatsApp), puis restaurez-la sur le nouveau téléphone. Elle contient toutes vos informations et votre photo.</p>
+        <div class="actions" style="margin-top:0">
+          <button type="button" class="btn" id="exportBtn">Exporter ma sauvegarde</button>
+          <label class="btn" for="importIn">Restaurer une sauvegarde</label>
+          <input type="file" id="importIn" accept=".json,application/json" hidden>
+        </div>
+        <p class="msg" id="backupMsg" aria-live="polite"></p>
+      </section>
+
       <div class="actions">
         <a class="btn primary" href="#carte">Voir ma carte</a>
         <button type="button" class="btn" id="resetBtn">Tout effacer</button>
@@ -206,27 +215,12 @@ input[type=color]{padding:3px;height:46px}
     </form>
   </main>
 
+  <p class="credit">Crédit Pr Mamour GUEYE</p>
+
   <nav class="tabs" aria-label="Navigation">
     <a href="#carte" id="tab-carte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v7H3V4zm2 2v3h3V6H5zm9-2h7v7h-7V4zm2 2v3h3V6h-3zM3 13h7v7H3v-7zm2 2v3h3v-3H5zm9-2h2v2h-2v-2zm2 2h2v2h-2v-2zm2-2h3v2h-3v-2zm-4 4h2v3h-2v-3zm4 0h3v3h-3v-3z"/></svg>Ma carte</a>
     <a href="#modifier" id="tab-modifier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.2V20h2.8l8.3-8.3-2.8-2.8L4 17.2zm13.7-7.6a1 1 0 0 0 0-1.4l-1.9-1.9a1 1 0 0 0-1.4 0l-1.4 1.4 2.8 2.8 1.9-.9z"/></svg>Modifier</a>
   </nav>
-</div>
-
-<div class="sheet" id="walletSheet" hidden role="dialog" aria-modal="true" aria-labelledby="wsTitle">
-  <div class="in">
-    <h2 id="wsTitle">Mettre la carte dans Apple Wallet</h2>
-    <ol>
-      <li>Touchez <b>Enregistrer le QR code</b> ci-dessous, puis <b>Enregistrer l'image</b> : le QR code va dans Photos.</li>
-      <li>Ouvrez l'app <b>Cartes</b> (Wallet) et touchez <b>+</b>.</li>
-      <li>Choisissez la création d'une carte, puis ajoutez le QR code depuis Photos. Donnez-lui votre nom et la couleur de votre choix.</li>
-      <li>Pour la montrer : double-cliquez sur le bouton latéral, ouvrez la carte, et faites scanner le QR code.</li>
-    </ol>
-    <p class="note" id="wsNote">Si Wallet ne reconnaît pas le QR code, choisissez « QR léger » sur votre carte : il est plus simple à lire.</p>
-    <div class="actions">
-      <button type="button" class="btn primary" id="wsSave">Enregistrer le QR code</button>
-      <button type="button" class="btn" id="wsClose">Fermer</button>
-    </div>
-  </div>
 </div>
 
 <div class="full-qr" id="fullQr" hidden role="dialog" aria-label="QR code en plein écran">
@@ -506,15 +500,46 @@ input[type=color]{padding:3px;height:46px}
     qrPng(vcard(k, qrMode), 1200).then(function (png) { return shareOrDownload(png, "QR-" + fileName(k) + ".png", "Mon QR code"); });
   }
   $("saveQr").onclick = saveQr;
-  $("wsSave").onclick = saveQr;
   $("shareVcf").onclick = function () {
     var k = shown();
     if (!hasData()) { say("Créez d'abord votre carte dans l'onglet « Modifier »."); return; }
     shareOrDownload(new Blob([vcard(k, "file")], { type: "text/vcard" }), fileName(k) + ".vcf", fullName(k));
   };
-  $("walletBtn").onclick = function () { $("walletSheet").hidden = false; $("wsSave").focus(); };
-  $("wsClose").onclick = function () { $("walletSheet").hidden = true; };
-  $("walletSheet").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
+
+  // ---------- Sauvegarde / restauration ----------
+  $("exportBtn").onclick = function () {
+    if (!hasData()) { $("backupMsg").textContent = "Rien à sauvegarder pour l'instant."; return; }
+    var data = JSON.stringify({ app: "ma-carte", version: 1, date: new Date().toISOString(), carte: c }, null, 1);
+    var name = "ma-carte-sauvegarde-" + fileName(c) + ".json";
+    var blob = new Blob([data], { type: "application/json" });
+    var file = new File([blob], name, { type: "application/json" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: "Sauvegarde Ma carte" })
+        .then(function () { $("backupMsg").textContent = "Sauvegarde exportée."; })
+        .catch(function (e) { if (!e || e.name !== "AbortError") download(blob, name); });
+    } else { download(blob, name); $("backupMsg").textContent = "Sauvegarde téléchargée : « " + name + " »."; }
+  };
+  $("importIn").addEventListener("change", function () {
+    var f = this.files[0], input = this; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var d = JSON.parse(rd.result), k = d && d.carte;
+        if (!d || d.app !== "ma-carte" || !k || typeof k !== "object") throw new Error("format");
+        var n = clone(EMPTY);
+        FIELDS.forEach(function (f) { if (typeof k[f] === "string") n[f] = k[f]; });
+        ["phones", "emails", "socials"].forEach(function (key) {
+          if (Array.isArray(k[key])) n[key] = k[key].filter(function (x) { return x && typeof x.value === "string"; })
+            .map(function (x) { return { type: String(x.type || ""), value: x.value, label: typeof x.label === "string" ? x.label : undefined }; });
+        });
+        if (typeof k.photo === "string" && /^data:image\/(jpeg|png|webp);base64,/.test(k.photo)) n.photo = k.photo;
+        c = n; persist(); fillForm();
+        $("backupMsg").textContent = "Sauvegarde restaurée : " + (fullName(c) || "carte") + ".";
+      } catch (e) { $("backupMsg").textContent = "Ce fichier n'est pas une sauvegarde de Ma carte."; }
+      input.value = "";
+    };
+    rd.readAsText(f);
+  });
 
   // ---------- Plein écran ----------
   var wake = null;
@@ -529,7 +554,7 @@ input[type=color]{padding:3px;height:46px}
   function closeFull() { $("fullQr").hidden = true; if (wake) { wake.release().catch(function () {}); wake = null; } }
   $("fullQr").onclick = closeFull;
   $("fullBtn").onclick = openFull;
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeFull(); $("walletSheet").hidden = true; } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeFull(); });
 
   // ---------- Navigation (#carte / #modifier) ----------
   function route() {

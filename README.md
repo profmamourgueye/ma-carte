@@ -1,9 +1,9 @@
 # Ma carte de visite
 
 Application pour téléphone : on saisit ses informations, l'app crée la carte de visite et son QR code,
-que l'on ajoute ensuite dans Apple Wallet.
+à faire scanner directement depuis l'écran du téléphone.
 
-Créée pour le Pr Mamour GUEYE, Université Cheikh Anta Diop de Dakar.
+Crédit Pr Mamour GUEYE
 
 > Les informations restent **sur le téléphone** (aucun serveur, aucun compte). Si l'on efface les données
 > du navigateur, il faut les saisir à nouveau.
@@ -17,11 +17,11 @@ Créée pour le Pr Mamour GUEYE, Université Cheikh Anta Diop de Dakar.
 
 Fonctions principales :
 - **QR complet** (coordonnées et jusqu'à 4 réseaux) ou **QR léger** (plus facile à lire en petit).
-- **Enregistrer le QR code dans Photos**, pour l'ajouter dans Apple Wallet.
-- **Mettre dans Apple Wallet** : le guide pas à pas.
+- **Enregistrer le QR code dans Photos**, pour l'imprimer ou l'envoyer.
 - **Envoyer ma fiche contact (.vcf)** par WhatsApp, e-mail ou AirDrop, avec la photo.
 - Réseaux reconnus : LinkedIn, Instagram, Facebook, WhatsApp, X, TikTok, YouTube, Telegram, ORCID,
   Google Scholar, ResearchGate, prise de rendez-vous, et tout autre lien avec son libellé.
+- **Sauvegarde** : exporter toutes ses informations (photo comprise) dans un fichier, et les restaurer sur un nouveau téléphone.
 - Fonctionne hors ligne une fois installée sur l'écran d'accueil.
 
 ## Fichiers à déposer
@@ -41,7 +41,7 @@ README.md              ce document
    (GitHub Pages est gratuit pour les dépôts publics), **Create repository**.
 2. **Add file → Upload files** : déposez tous les fichiers du dossier dézippé, puis **Commit changes**.
 3. **Settings → Pages** : *Deploy from a branch*, branche **main**, dossier **/ (root)**, **Save**.
-4. Attendez 1 à 2 minutes. Le lien a la forme `https://<identifiant>.github.io/ma-carte/`.
+4. Attendez 1 à 2 minutes. Le lien a la forme `https://profmamourgueye.github.io/ma-carte/`.
 
 Le dépôt est public mais il ne contient **aucune donnée personnelle** : chacun saisit ses informations sur
 son propre téléphone. Le même lien peut donc servir à vos collègues.
@@ -51,13 +51,10 @@ son propre téléphone. Le même lien peut donc servir à vos collègues.
 - **iPhone (Safari)** : ouvrez le lien, touchez **Partager**, puis **Sur l'écran d'accueil**.
 - **Android (Chrome)** : ouvrez le lien, menu **⋮**, puis **Ajouter à l'écran d'accueil** (ou **Installer l'application**).
 
-## Mettre la carte dans Apple Wallet
+## Changer de téléphone
 
-1. Dans l'app, touchez **Enregistrer le QR code dans Photos**, puis **Enregistrer l'image**.
-2. Ouvrez **Cartes** (Wallet), touchez **+** et créez une carte en ajoutant le QR code depuis Photos.
-3. Pour la montrer : double-clic sur le bouton latéral, ouvrez la carte, faites scanner le QR code.
-
-Si Wallet ne lit pas le QR code, choisissez **QR léger** dans l'app et recommencez.
+1. Sur l'ancien téléphone : onglet **Modifier → Exporter ma sauvegarde**, puis enregistrez le fichier dans **Fichiers** (iCloud Drive) ou envoyez-le-vous par e-mail ou WhatsApp.
+2. Sur le nouveau téléphone : ouvrez l'app, onglet **Modifier → Restaurer une sauvegarde**, et choisissez ce fichier.
 
 ## Mettre à jour
 
@@ -69,7 +66,7 @@ Les informations déjà saisies sur les téléphones sont conservées.
 ```bash
 git init && git add . && git commit -m "Version 1.0"
 git branch -M main
-git remote add origin https://github.com/<identifiant>/ma-carte.git
+git remote add origin https://github.com/profmamourgueye/ma-carte.git
 git push -u origin main
 ```
 
@@ -78,8 +75,9 @@ git push -u origin main
 - Un téléphone ne peut pas servir de puce NFC pour un autre téléphone. Pour le « toucher pour partager »,
   collez un autocollant NFC (NTAG215) au dos du téléphone, écrit avec l'app gratuite *NFC Tools*.
 - Une photo ne tient pas dans un QR code : elle est incluse dans le fichier .vcf.
-- La carte Wallet créée à partir du QR code est une copie : si vous changez vos informations, recréez-la.
+- Le QR code affiché suit vos modifications, mais un QR déjà imprimé ou enregistré dans Photos garde les anciennes informations.
 
 ## Historique des versions
 
 - **1.0** (2 décembre 2026) : première version.
+- **1.1** (2 décembre 2026) : retrait de l'option Apple Wallet, ajout du crédit et de la sauvegarde ; l'app sert à produire et montrer le QR code.
